@@ -4,44 +4,83 @@
     "personality": "curious"
   },
   "created": 1796223123.2552164,
-  "updated": 1796223137.6721797,
+  "updated": 1796223343.3708475,
   "vocab": {
     "hi": 1,
-    "who": 1,
-    "is": 1,
-    "ironman": 1
+    "who": 4,
+    "is": 5,
+    "ironman": 4,
+    "a": 1,
+    "superhero": 1,
+    "miakhalifa": 1
   },
   "bigrams": {
     "who": {
-      "is": 1
+      "is": 4
     },
     "is": {
-      "ironman": 1
+      "ironman": 3,
+      "a": 1,
+      "miakhalifa": 1
+    },
+    "ironman": {
+      "is": 1
+    },
+    "a": {
+      "superhero": 1
     }
   },
   "trigrams": {
     "who is": {
-      "ironman": 1
+      "ironman": 3,
+      "miakhalifa": 1
+    },
+    "ironman is": {
+      "a": 1
+    },
+    "is a": {
+      "superhero": 1
     }
   },
   "associations": {
     "hi": {},
-    "ironman": {}
+    "ironman": {
+      "superhero": 1
+    },
+    "superhero": {
+      "ironman": 1
+    },
+    "miakhalifa": {}
   },
   "facts": {},
-  "qa": [],
+  "qa": [
+    {
+      "id": "qa_1796223151164_0",
+      "question": "who is ironman",
+      "answer": "ironman is a superhero",
+      "weight": 1.0,
+      "hits": 1,
+      "wins": 0,
+      "losses": 0,
+      "mentions": 1,
+      "created": 1796223151.1640599,
+      "updated": 1796223151.1640599,
+      "last_used": 1796223161.9884212,
+      "source": "chat"
+    }
+  ],
   "user": {
     "name": null,
     "traits": []
   },
   "stats": {
-    "user_messages": 2,
-    "replies": 2,
-    "qa_learned": 0,
+    "user_messages": 5,
+    "replies": 5,
+    "qa_learned": 1,
     "facts_learned": 0,
     "traits_learned": 0,
     "reflections": 0,
-    "turns_since_reflection": 2,
+    "turns_since_reflection": 5,
     "exports": 0
   },
   "meta": {
@@ -68,6 +107,36 @@
       "role": "assistant",
       "text": "I don't know that yet. What should I answer when someone asks \"who is ironman\"?",
       "at": 1796223137.6645894
+    },
+    {
+      "role": "user",
+      "text": "ironman is a superhero",
+      "at": 1796223151.1641016
+    },
+    {
+      "role": "assistant",
+      "text": "Got it.",
+      "at": 1796223151.164105
+    },
+    {
+      "role": "user",
+      "text": "who is ironman",
+      "at": 1796223161.9884431
+    },
+    {
+      "role": "assistant",
+      "text": "ironman is a superhero",
+      "at": 1796223161.9884458
+    },
+    {
+      "role": "user",
+      "text": "who is miakhalifa",
+      "at": 1796223343.3590546
+    },
+    {
+      "role": "assistant",
+      "text": "I don't know that yet. What should I answer when someone asks \"who is miakhalifa\"?",
+      "at": 1796223343.3590598
     }
   ]
 }
