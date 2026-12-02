@@ -4,42 +4,89 @@
     "personality": "curious"
   },
   "created": 1796223123.2552164,
-  "updated": 1796223343.3708475,
+  "updated": 1796223428.1318033,
   "vocab": {
     "hi": 1,
-    "who": 4,
-    "is": 5,
+    "who": 9,
+    "is": 10,
     "ironman": 4,
     "a": 1,
     "superhero": 1,
-    "miakhalifa": 1
+    "miakhalifa": 3,
+    "mia": 4,
+    "khalifa": 4,
+    "ia": 1,
+    "porn": 2,
+    "star": 2,
+    "famouse": 1
   },
   "bigrams": {
     "who": {
-      "is": 4
+      "is": 9
     },
     "is": {
       "ironman": 3,
       "a": 1,
-      "miakhalifa": 1
+      "miakhalifa": 3,
+      "mia": 3
     },
     "ironman": {
       "is": 1
     },
     "a": {
       "superhero": 1
+    },
+    "mia": {
+      "khalifa": 4
+    },
+    "khalifa": {
+      "ia": 1
+    },
+    "ia": {
+      "porn": 1
+    },
+    "porn": {
+      "star": 2
+    },
+    "star": {
+      "famouse": 1
+    },
+    "famouse": {
+      "porn": 1
     }
   },
   "trigrams": {
     "who is": {
       "ironman": 3,
-      "miakhalifa": 1
+      "miakhalifa": 3,
+      "mia": 3
     },
     "ironman is": {
       "a": 1
     },
     "is a": {
       "superhero": 1
+    },
+    "mia khalifa": {
+      "ia": 1
+    },
+    "khalifa ia": {
+      "porn": 1
+    },
+    "ia porn": {
+      "star": 1
+    },
+    "porn star": {
+      "famouse": 1
+    },
+    "star famouse": {
+      "porn": 1
+    },
+    "famouse porn": {
+      "star": 1
+    },
+    "is mia": {
+      "khalifa": 3
     }
   },
   "associations": {
@@ -50,7 +97,51 @@
     "superhero": {
       "ironman": 1
     },
-    "miakhalifa": {}
+    "miakhalifa": {},
+    "mia": {
+      "khalifa": 4,
+      "ia": 1,
+      "porn": 1,
+      "star": 1,
+      "famouse": 1
+    },
+    "khalifa": {
+      "mia": 4,
+      "ia": 1,
+      "porn": 2,
+      "star": 1,
+      "famouse": 1
+    },
+    "ia": {
+      "mia": 1,
+      "khalifa": 1,
+      "porn": 2,
+      "star": 2,
+      "famouse": 1
+    },
+    "porn": {
+      "mia": 1,
+      "khalifa": 2,
+      "ia": 2,
+      "star": 4,
+      "famouse": 2,
+      "porn": 2
+    },
+    "star": {
+      "mia": 1,
+      "khalifa": 1,
+      "ia": 2,
+      "porn": 4,
+      "famouse": 2,
+      "star": 2
+    },
+    "famouse": {
+      "mia": 1,
+      "khalifa": 1,
+      "ia": 1,
+      "porn": 2,
+      "star": 2
+    }
   },
   "facts": {},
   "qa": [
@@ -67,6 +158,20 @@
       "updated": 1796223151.1640599,
       "last_used": 1796223161.9884212,
       "source": "chat"
+    },
+    {
+      "id": "qa_1796223359468_1",
+      "question": "who is miakhalifa",
+      "answer": "mia khalifa ia porn star famouse porn star",
+      "weight": 1.0,
+      "hits": 1,
+      "wins": 0,
+      "losses": 0,
+      "mentions": 1,
+      "created": 1796223359.468985,
+      "updated": 1796223359.468985,
+      "last_used": 1796223421.2904823,
+      "source": "chat"
     }
   ],
   "user": {
@@ -74,13 +179,13 @@
     "traits": []
   },
   "stats": {
-    "user_messages": 5,
-    "replies": 5,
-    "qa_learned": 1,
+    "user_messages": 10,
+    "replies": 10,
+    "qa_learned": 2,
     "facts_learned": 0,
     "traits_learned": 0,
-    "reflections": 0,
-    "turns_since_reflection": 5,
+    "reflections": 1,
+    "turns_since_reflection": 0,
     "exports": 0
   },
   "meta": {
@@ -137,6 +242,61 @@
       "role": "assistant",
       "text": "I don't know that yet. What should I answer when someone asks \"who is miakhalifa\"?",
       "at": 1796223343.3590598
+    },
+    {
+      "role": "user",
+      "text": "mia khalifa ia porn star famouse porn star",
+      "at": 1796223359.4691353
+    },
+    {
+      "role": "assistant",
+      "text": "Got it.",
+      "at": 1796223359.469139
+    },
+    {
+      "role": "user",
+      "text": "who is mia khalifa",
+      "at": 1796223376.5786655
+    },
+    {
+      "role": "assistant",
+      "text": "I don't know that yet. What should I answer when someone asks \"who is mia khalifa\"?",
+      "at": 1796223376.5786688
+    },
+    {
+      "role": "user",
+      "text": "who is mia khalifa",
+      "at": 1796223389.5045614
+    },
+    {
+      "role": "assistant",
+      "text": "I don't know that yet. What should I answer when someone asks \"who is mia khalifa\"?",
+      "at": 1796223389.5045664
+    },
+    {
+      "role": "user",
+      "text": "who is mia khalifa",
+      "at": 1796223417.2802193
+    },
+    {
+      "role": "assistant",
+      "text": "I don't know that yet. What should I answer when someone asks \"who is mia khalifa\"?",
+      "at": 1796223417.2802231
+    },
+    {
+      "role": "user",
+      "text": "who is miakhalifa",
+      "at": 1796223421.2905035
+    },
+    {
+      "role": "assistant",
+      "text": "mia khalifa ia porn star famouse porn star",
+      "at": 1796223421.290506
+    },
+    {
+      "role": "command",
+      "text": "/reflect",
+      "at": 1796223428.131798
     }
   ]
 }

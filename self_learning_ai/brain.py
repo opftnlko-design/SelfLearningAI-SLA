@@ -12,11 +12,15 @@ Everything is saved to JSON and can be auto-pushed to GitHub.
 
 from __future__ import annotations
 
+import base64
+import html
 import json
 import math
 import random
 import re
 import time
+import urllib.parse
+import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -625,10 +629,25 @@ class SelfLearningAI:
         low = normalize(question).strip(" ?.!")
         low = re.sub(r"^(hi|hello|hey|yo)[,!\s]+", "", low, flags=re.I)
 
-        reply = self._answer_meta(low) or self._answer_profile(low) or self._answer_math(question) or self._answer_fact(question) or self._answer_qa(question)
+        reply = self._answer_meta(low) or self._answer_profile(low) or self._answer_math(question)
         if reply:
             self.pending_question = None
             return reply
+
+        fact_reply = self._answer_fact(question)
+        if fact_reply:
+            self.pending_question = None
+            return fact_reply
+
+        qa_reply = self._answer_qa(question)
+        if qa_reply:
+            self.pending_question = None
+            return qa_reply
+
+        web_reply = self._answer_from_web(question)
+        if web_reply:
+            self.pending_question = None
+            return web_reply
 
         self.pending_question = question
         return Reply(
@@ -936,6 +955,138 @@ class SelfLearningAI:
         self.last_qa_id = best["id"]
         self.last_question = question
         return Reply(best["answer"], kind="lesson", details={"qa": best, "score": best_score})
+
+    # ---------------------------------------------------------------- web thinking
+    @staticmethod
+    def _decode_uddg(href: str) -> str | None:
+        """Decode a DuckDuckGo redirect link into a real URL."""
+        if href.startswith("http"):
+            return href
+        m = re.search(r"uddg=([^&]+)", href)
+        if not m:
+            return None
+        encoded = m.group(1)
+        encoded += "=" * (-len(encoded) % 4)
+        try:
+            return base64.urlsafe_b64decode(encoded).decode("utf-8", errors="replace")
+        except Exception:
+            return None
+
+    def _parse_duckduckgo(self, text: str) -> list[tuple[str, str]]:
+        results: list[tuple[str, str]] = []
+        seen = set()
+        # html.duckduckgo.com layout
+        for m in re.finditer(
+            r'<a rel="nofollow" class="result__a" href="([^"]+)"[^>]*>(.*?)</a>',
+            text,
+            re.S,
+        ):
+            href = html.unescape(m.group(1))
+            title = re.sub(r"<[^>]+>", "", html.unescape(m.group(2)))
+            title = re.sub(r"\s+", " ", title).strip()
+            actual = self._decode_uddg(href)
+            if title and actual and actual not in seen:
+                seen.add(actual)
+                results.append((actual, title))
+        if results:
+            return results
+        # lite.duckduckgo.com fallback
+        for m in re.finditer(
+            r'<a rel="nofollow" href="([^"]+)"[^>]*>(.*?)</a>', text, re.S
+        ):
+            href = html.unescape(m.group(1))
+            title = re.sub(r"<[^>]+>", "", html.unescape(m.group(2)))
+            title = re.sub(r"\s+", " ", title).strip()
+            actual = self._decode_uddg(href) or href
+            if title and actual and actual not in seen:
+                seen.add(actual)
+                results.append((actual, title))
+        return results
+
+    def _web_search(self, query: str, max_results: int = 5) -> list[tuple[str, str]]:
+        """Search DuckDuckGo and return [(url, title), ...]."""
+        encoded = urllib.parse.quote(query)
+        urls = [
+            f"https://html.duckduckgo.com/html/?q={encoded}",
+            f"https://lite.duckduckgo.com/lite/?q={encoded}",
+        ]
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+        }
+        for url in urls:
+            try:
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=12) as r:
+                    body = r.read().decode("utf-8", errors="replace")
+                results = self._parse_duckduckgo(body)
+                if results:
+                    return results[:max_results]
+            except Exception:
+                continue
+        return []
+
+    def _fetch_page_text(self, url: str) -> str:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+            },
+        )
+        with urllib.request.urlopen(req, timeout=12) as r:
+            raw = r.read()
+        text = raw.decode("utf-8", errors="replace")
+        text = re.sub(r"<script.*?</script>", " ", text, flags=re.S | re.I)
+        text = re.sub(r"<style.*?</style>", " ", text, flags=re.S | re.I)
+        text = re.sub(r"<[^>]+>", " ", text)
+        text = html.unescape(text)
+        text = re.sub(r"\s+", " ", text).strip()
+        return text[:30000]
+
+    def _summarize(self, text: str, query: str, max_sentences: int = 4) -> str:
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if len(s.strip()) > 15]
+        if not sentences:
+            return ""
+        query_words = set(content_tokens(query))
+        scored = []
+        for s in sentences:
+            score = len(set(content_tokens(s)) & query_words)
+            scored.append((score, s))
+        scored.sort(key=lambda x: -x[0])
+        chosen = [s for _, s in scored[:max_sentences]]
+        return " ".join(chosen)
+
+    def _answer_from_web(self, question: str) -> Reply | None:
+        """Search the web, summarize the best truthful answer, and learn it."""
+        try:
+            results = self._web_search(question, max_results=3)
+        except Exception:
+            return None
+        if not results:
+            return None
+        for url, title in results:
+            try:
+                page = self._fetch_page_text(url)
+            except Exception:
+                continue
+            if not page:
+                continue
+            summary = self._summarize(page, question, max_sentences=4)
+            if not summary or len(summary) < 20:
+                continue
+            entry, status = self.teach(question, summary, source="web")
+            self.stats["web_searches"] = self.stats.get("web_searches", 0) + 1
+            self.stats["parameters"] = self.stats.get("parameters", 0) + 1
+            self.last_qa_id = entry["id"] if entry else None
+            self.last_question = question
+            return Reply(
+                summary,
+                kind="web",
+                learned=True,
+                details={"source": "web", "title": title, "url": url},
+            )
+        return None
 
     # ---------------------------------------------------------------- fallback
     def _fallback_reply(self, text: str) -> Reply:

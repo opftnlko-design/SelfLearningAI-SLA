@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Cloud — chat</title>
 <link rel="stylesheet" href="/static/styles.css">
 </head>
@@ -12,40 +12,17 @@
     <div class="brand">
       <span class="dot"></span>
       <strong>Cloud</strong>
-      <span class="pil">· minimal chat</span>
     </div>
     <div class="status" id="status">online</div>
   </header>
 
-  <div class="panes">
-    <aside class="sidebar">
-      <div class="panel">
-        <div class="panel-title">Memory</div>
-        <div class="kv"><span id="facts">0</span> facts</div>
-        <div class="kv"><span id="lessons">0</span> lessons</div>
-        <div class="kv"><span id="traits">0</span> about you</div>
-        <div class="kv"><span id="words">0</span> words</div>
-        <div class="divider"></div>
-        <div class="kv small"><span id="name">—</span> your name</div>
-        <div class="kv small"><span id="botname">Cloud</span> AI name</div>
-      </div>
-      <div class="panel">
-        <div class="panel-title">Actions</div>
-        <button class="btn primary" id="btnSync">Save to GitHub</button>
-        <button class="btn" id="btnSave">Save now</button>
-        <button class="btn" id="btnReflect">Tidy memory</button>
-        <div class="hint">Everything you say is learned silently and saved to GitHub automatically.</div>
-      </div>
-    </aside>
-
-    <main class="chat">
-      <div class="messages" id="messages"></div>
-      <div class="composer">
-        <input type="text" id="input" placeholder="Say something…" autocomplete="off">
-        <button id="send">Send</button>
-      </div>
-    </main>
-  </div>
+  <main class="chat">
+    <div class="messages" id="messages"></div>
+    <div class="composer">
+      <input type="text" id="input" placeholder="Say something…" autocomplete="off" autocapitalize="sentences" spellcheck="false">
+      <button id="send">Send</button>
+    </div>
+  </main>
 </div>
 <script src="/static/app.js"></script>
 </body>

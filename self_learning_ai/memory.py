@@ -32,6 +32,8 @@ def new_state(bot_name: str = "Nova") -> dict[str, Any]:
             "qa_learned": 0,
             "facts_learned": 0,
             "traits_learned": 0,
+            "web_searches": 0,
+            "parameters": 0,
             "reflections": 0,
             "turns_since_reflection": 0,
             "exports": 0,
