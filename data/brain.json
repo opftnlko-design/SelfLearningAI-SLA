@@ -1,0 +1,107 @@
+{
+  "bot": {
+    "name": "Nova",
+    "personality": "curious"
+  },
+  "created": 1796222958.2913086,
+  "updated": 1796222961.956611,
+  "vocab": {
+    "the": 1,
+    "eiffel": 1,
+    "tower": 1,
+    "is": 1,
+    "in": 1,
+    "paris": 1
+  },
+  "bigrams": {
+    "the": {
+      "eiffel": 1
+    },
+    "eiffel": {
+      "tower": 1
+    },
+    "tower": {
+      "is": 1
+    },
+    "is": {
+      "in": 1
+    },
+    "in": {
+      "paris": 1
+    }
+  },
+  "trigrams": {
+    "the eiffel": {
+      "tower": 1
+    },
+    "eiffel tower": {
+      "is": 1
+    },
+    "tower is": {
+      "in": 1
+    },
+    "is in": {
+      "paris": 1
+    }
+  },
+  "associations": {
+    "eiffel": {
+      "tower": 1,
+      "paris": 1
+    },
+    "tower": {
+      "eiffel": 1,
+      "paris": 1
+    },
+    "paris": {
+      "eiffel": 1,
+      "tower": 1
+    }
+  },
+  "facts": {
+    "eiffel tower|is": {
+      "subject": "eiffel tower",
+      "subject_display": "The eiffel tower",
+      "relation": "is",
+      "object": "in paris",
+      "negated": false,
+      "confidence": 0.62,
+      "mentions": 1,
+      "source": "chat",
+      "created": 1796222961.9565623,
+      "updated": 1796222961.9565623,
+      "history": []
+    }
+  },
+  "qa": [],
+  "user": {
+    "name": null,
+    "traits": []
+  },
+  "stats": {
+    "user_messages": 1,
+    "replies": 1,
+    "qa_learned": 0,
+    "facts_learned": 1,
+    "traits_learned": 0,
+    "reflections": 0,
+    "turns_since_reflection": 1,
+    "exports": 0
+  },
+  "meta": {
+    "version": "1.0.0",
+    "last_export": null
+  },
+  "log": [
+    {
+      "role": "user",
+      "text": "The Eiffel Tower is in Paris.",
+      "at": 1796222961.9565935
+    },
+    {
+      "role": "assistant",
+      "text": "Got it.",
+      "at": 1796222961.9566
+    }
+  ]
+}
