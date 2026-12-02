@@ -966,18 +966,23 @@ class SelfLearningAI:
         if not m:
             return None
         encoded = m.group(1)
-        encoded += "=" * (-len(encoded) % 4)
+        # lite.duckduckgo.com percent-encodes the target URL
+        decoded = urllib.parse.unquote(encoded)
+        if decoded.startswith("http"):
+            return decoded
+        # html.duckduckgo.com base64url-encodes the target URL
+        padded = encoded + "=" * (-len(encoded) % 4)
         try:
-            return base64.urlsafe_b64decode(encoded).decode("utf-8", errors="replace")
+            return base64.urlsafe_b64decode(padded).decode("utf-8", errors="replace")
         except Exception:
             return None
 
     def _parse_duckduckgo(self, text: str) -> list[tuple[str, str]]:
         results: list[tuple[str, str]] = []
         seen = set()
-        # html.duckduckgo.com layout
+        # html.duckduckgo.com layout (quote-agnostic)
         for m in re.finditer(
-            r'<a rel="nofollow" class="result__a" href="([^"]+)"[^>]*>(.*?)</a>',
+            r"<a rel=['\"]nofollow['\"] class=['\"]result__a['\"] href=['\"]([^'\"]+)['\"][^>]*>(.*?)</a>",
             text,
             re.S,
         ):
@@ -990,9 +995,9 @@ class SelfLearningAI:
                 results.append((actual, title))
         if results:
             return results
-        # lite.duckduckgo.com fallback
+        # lite.duckduckgo.com fallback (quote-agnostic)
         for m in re.finditer(
-            r'<a rel="nofollow" href="([^"]+)"[^>]*>(.*?)</a>', text, re.S
+            r"<a rel=['\"]nofollow['\"] href=['\"]([^'\"]+)['\"][^>]*>(.*?)</a>", text, re.S
         ):
             href = html.unescape(m.group(1))
             title = re.sub(r"<[^>]+>", "", html.unescape(m.group(2)))

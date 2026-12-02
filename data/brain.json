@@ -4,11 +4,11 @@
     "personality": "curious"
   },
   "created": 1796223123.2552164,
-  "updated": 1796223804.1830952,
+  "updated": 1796223920.1056318,
   "vocab": {
     "hi": 1,
-    "who": 9,
-    "is": 11,
+    "who": 12,
+    "is": 12,
     "ironman": 4,
     "a": 1,
     "superhero": 1,
@@ -19,22 +19,27 @@
     "porn": 2,
     "star": 2,
     "famouse": 1,
-    "the": 1,
-    "capital": 1,
-    "of": 1,
-    "france": 1,
-    "paris": 1
+    "the": 5,
+    "capital": 2,
+    "of": 2,
+    "france": 2,
+    "paris": 2,
+    "won": 3,
+    "2024": 3,
+    "super": 3,
+    "bowl": 3
   },
   "bigrams": {
     "who": {
-      "is": 9
+      "is": 9,
+      "won": 3
     },
     "is": {
       "ironman": 3,
       "a": 1,
       "miakhalifa": 3,
       "mia": 3,
-      "paris": 1
+      "paris": 2
     },
     "ironman": {
       "is": 1
@@ -61,16 +66,26 @@
       "porn": 1
     },
     "the": {
-      "capital": 1
+      "capital": 2,
+      "2024": 3
     },
     "capital": {
-      "of": 1
+      "of": 2
     },
     "of": {
-      "france": 1
+      "france": 2
     },
     "france": {
-      "is": 1
+      "is": 2
+    },
+    "won": {
+      "the": 3
+    },
+    "2024": {
+      "super": 3
+    },
+    "super": {
+      "bowl": 3
     }
   },
   "trigrams": {
@@ -107,16 +122,28 @@
       "khalifa": 3
     },
     "the capital": {
-      "of": 1
+      "of": 2
     },
     "capital of": {
-      "france": 1
+      "france": 2
     },
     "of france": {
-      "is": 1
+      "is": 2
     },
     "france is": {
-      "paris": 1
+      "paris": 2
+    },
+    "who won": {
+      "the": 3
+    },
+    "won the": {
+      "2024": 3
+    },
+    "the 2024": {
+      "super": 3
+    },
+    "2024 super": {
+      "bowl": 3
     }
   },
   "associations": {
@@ -173,16 +200,36 @@
       "star": 2
     },
     "capital": {
-      "france": 1,
-      "paris": 1
+      "france": 2,
+      "paris": 2
     },
     "france": {
-      "capital": 1,
-      "paris": 1
+      "capital": 2,
+      "paris": 2
     },
     "paris": {
-      "capital": 1,
-      "france": 1
+      "capital": 2,
+      "france": 2
+    },
+    "won": {
+      "2024": 3,
+      "super": 3,
+      "bowl": 3
+    },
+    "2024": {
+      "won": 3,
+      "super": 3,
+      "bowl": 3
+    },
+    "super": {
+      "won": 3,
+      "2024": 3,
+      "bowl": 3
+    },
+    "bowl": {
+      "won": 3,
+      "2024": 3,
+      "super": 3
     }
   },
   "facts": {
@@ -228,6 +275,20 @@
       "updated": 1796223359.468985,
       "last_used": 1796223421.2904823,
       "source": "chat"
+    },
+    {
+      "id": "qa_1796223920105_2",
+      "question": "Who won the 2024 Super Bowl?",
+      "answer": "The capital of France is Paris.",
+      "weight": 1.0,
+      "hits": 0,
+      "wins": 0,
+      "losses": 0,
+      "mentions": 1,
+      "created": 1796223920.105425,
+      "updated": 1796223920.105425,
+      "last_used": null,
+      "source": "chat"
     }
   ],
   "user": {
@@ -235,13 +296,13 @@
     "traits": []
   },
   "stats": {
-    "user_messages": 11,
-    "replies": 11,
-    "qa_learned": 2,
+    "user_messages": 14,
+    "replies": 14,
+    "qa_learned": 3,
     "facts_learned": 1,
     "traits_learned": 0,
     "reflections": 1,
-    "turns_since_reflection": 1,
+    "turns_since_reflection": 4,
     "exports": 0
   },
   "meta": {
@@ -363,6 +424,36 @@
       "role": "assistant",
       "text": "Got it.",
       "at": 1796223804.1830885
+    },
+    {
+      "role": "user",
+      "text": "Who won the 2024 Super Bowl?",
+      "at": 1796223809.8417463
+    },
+    {
+      "role": "assistant",
+      "text": "I don't know that yet. What should I answer when someone asks \"Who won the 2024 Super Bowl?\"?",
+      "at": 1796223809.8417504
+    },
+    {
+      "role": "user",
+      "text": "Who won the 2024 Super Bowl?",
+      "at": 1796223809.8754203
+    },
+    {
+      "role": "assistant",
+      "text": "I don't know that yet. What should I answer when someone asks \"Who won the 2024 Super Bowl?\"?",
+      "at": 1796223809.8754246
+    },
+    {
+      "role": "user",
+      "text": "The capital of France is Paris.",
+      "at": 1796223920.1056228
+    },
+    {
+      "role": "assistant",
+      "text": "Got it.",
+      "at": 1796223920.1056254
     }
   ]
 }
