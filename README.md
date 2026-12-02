@@ -1,24 +1,22 @@
 # Cloud — Self Learning AI
 
-A clean, minimal self-learning AI written in pure Python. People just talk to it, and it learns silently from every message — facts, answers, and things about you — with no "I learned that" clues. Everything is saved automatically to:
+A clean, white, mobile-responsive self-learning AI written in pure Python. People just talk to it, and Cloud learns silently from every message — no "I learned that" clues, no buttons to click. Everything it learns is saved automatically to:
 
 **https://github.com/opftnlko-design/SelfLearningAI-SLA.git**
 
 ---
 
-## How it works
+## How Cloud learns
 
-You talk naturally; Cloud learns in the background:
+| You say | What Cloud does |
+|---------|-----------------|
+| `Paris is the capital of France.` | Learns the fact silently |
+| `my name is Sam` | Remembers your name silently |
+| `I like pizza` | Remembers your preference silently |
+| `What is the tallest mountain?` | **Searches the web**, finds a truthful answer, summarizes it, and saves it to its brain |
+| `no, 2+2 is 4` | Corrects itself silently |
 
-| You say | Cloud learns |
-|---------|--------------|
-| `Paris is the capital of France.` | World fact (silent) |
-| `my name is Sam` | Your name (silent) |
-| `I like pizza` | Your preference (silent) |
-| `/teach What is AI? => AI is artificial intelligence.` | Explicit Q&A lesson |
-| `no, 2+2 is 4` | Correction (silent) |
-
-Responses stay conversational — Cloud just says "Got it." or answers your questions. There are no learning badges or announcements in chat.
+Cloud decides on its own whether to answer from memory or search the web. Every new thing it learns increases its internal **parameter count** and is saved to `data/brain.json`, which is automatically committed and pushed to GitHub.
 
 ---
 
@@ -36,30 +34,28 @@ Python 3.8+ only — no third-party packages.
 python -m self_learning_ai
 ```
 
-### Browser UI (clean white, minimal)
+### Browser UI (clean white, minimal, mobile-responsive)
 ```bash
 python -m self_learning_ai.server --open
 # Windows: double-click start.bat
 ```
 
-Opens `http://127.0.0.1:8765` with a white, minimal chat screen.
+Opens `http://127.0.0.1:8765` in your default browser. The chat works on phones and desktops.
 
 ---
 
 ## Automatic GitHub saving
 
-Every time Cloud learns something, it commits and pushes `data/brain.json` to this repository automatically (rate-limited to about once per minute). You can also save on demand with the **Save to GitHub** button or `/api/sync`.
-
-All learned data lives in `data/brain.json` (plain JSON) and is versioned on GitHub.
+Every time Cloud learns something (from chat or from a web search), it commits and pushes `data/brain.json` to this repository automatically (rate-limited to about once per minute). There are no save/sync buttons in the UI — it happens silently in the background.
 
 ---
 
-## Commands (`/help`)
+## Commands (`/help` — terminal only)
 
 | Command | What it does |
 |---------|--------------|
 | `/help` | Show all commands |
-| `/stats` | Memory and learning statistics |
+| `/stats` | Memory, web searches, and parameter count |
 | `/teach Q => A` | Teach a question/answer pair |
 | `/teach Q` | Then reply with the answer |
 | `/facts [query]` | Inspect learned facts |
@@ -78,17 +74,15 @@ All learned data lives in `data/brain.json` (plain JSON) and is versioned on Git
 ## Example session
 
 ```
-You > Paris is the capital of France.
-Cloud > Got it.
+You > What is the tallest mountain in the world?
+Cloud > (searches the web) ... Mauna Kea is the world's tallest mountain ...
+Cloud > Got it. (silently saved + pushed to GitHub)
 
 You > my name is Sam
 Cloud > Nice to meet you, Sam.
 
-You > What is the capital of France?
-Cloud > Paris is the capital of France.
-
-You > /save
-Cloud > Memory saved to data/brain.json   (also pushed to GitHub)
+You > What is my name?
+Cloud > Your name is Sam.
 ```
 
 ---
@@ -97,19 +91,19 @@ Cloud > Memory saved to data/brain.json   (also pushed to GitHub)
 
 ```
 self_learning_ai/
-  __main__.py     # terminal chat
-  brain.py        # learning engine (silent facts, Q&A, traits, feedback)
+  __main__.py     # terminal chat: python -m self_learning_ai
+  brain.py        # learning engine: silent facts, Q&A, traits, web search + summary
   github_sync.py  # auto git commit + push to GitHub
   memory.py       # JSON persistence (data/brain.json)
   nlp.py          # tokens, similarity, spelling, questions
   server.py       # HTTP server + browser API
   web/
-    index.html    # clean white chat UI
+    index.html    # clean white mobile-responsive chat
     styles.css
     app.js
 data/
-  brain.json      # everything Cloud learned (auto-created)
-tests/            # pytest suite
+  brain.json      # everything Cloud learned (auto-created + pushed to GitHub)
+tests/            # pytest suite (19 tests)
 run_web.py        # `python run_web.py`
 start.bat         # Windows launcher
 ```
