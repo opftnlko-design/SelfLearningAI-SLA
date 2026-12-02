@@ -1,0 +1,121 @@
+{
+  "bot": {
+    "name": "Nova",
+    "personality": "curious"
+  },
+  "created": 1796224174.718549,
+  "updated": 1796224197.3175282,
+  "vocab": {
+    "what": 2,
+    "is": 2,
+    "the": 4,
+    "tallest": 2,
+    "mountain": 2,
+    "in": 2,
+    "world": 2
+  },
+  "bigrams": {
+    "what": {
+      "is": 2
+    },
+    "is": {
+      "the": 2
+    },
+    "the": {
+      "tallest": 2,
+      "world": 2
+    },
+    "tallest": {
+      "mountain": 2
+    },
+    "mountain": {
+      "in": 2
+    },
+    "in": {
+      "the": 2
+    }
+  },
+  "trigrams": {
+    "what is": {
+      "the": 2
+    },
+    "is the": {
+      "tallest": 2
+    },
+    "the tallest": {
+      "mountain": 2
+    },
+    "tallest mountain": {
+      "in": 2
+    },
+    "mountain in": {
+      "the": 2
+    },
+    "in the": {
+      "world": 2
+    }
+  },
+  "associations": {
+    "tallest": {
+      "mountain": 2,
+      "world": 2
+    },
+    "mountain": {
+      "tallest": 2,
+      "world": 2
+    },
+    "world": {
+      "tallest": 2,
+      "mountain": 2
+    }
+  },
+  "facts": {},
+  "qa": [
+    {
+      "id": "qa_1796224197317_0",
+      "question": "What is the tallest mountain in the world?",
+      "answer": "Mauna Kea ( 4,207 m (13,802 ft) above sea level) is the world 's tallest mountain and volcano , rising about 10,203 m (33,474 ft) from the Pacific Ocean floor. There is no precise definition of surrounding base, but Denali , [ 2 ] Mount Kilimanjaro [ 3 ] and Nanga Parbat [ 4 ] are possible candidates for the tallest mountain on land by this measure. The summit of Chimborazo , Ecuador 's tallest mountain, is usually considered to be the farthest point from the Earth's centre, although the southern summit of Peru 's tallest mountain, Huascarán , is another contender. The highest mountain outside of Asia is Aconcagua ( 6,962 m or 22,841 ft ), the 189th highest in the world.",
+      "weight": 1.0,
+      "hits": 0,
+      "wins": 0,
+      "losses": 0,
+      "mentions": 1,
+      "created": 1796224197.3174624,
+      "updated": 1796224197.3174624,
+      "last_used": null,
+      "source": "web"
+    }
+  ],
+  "user": {
+    "name": null,
+    "traits": []
+  },
+  "stats": {
+    "user_messages": 1,
+    "replies": 1,
+    "qa_learned": 1,
+    "facts_learned": 0,
+    "traits_learned": 0,
+    "web_searches": 1,
+    "parameters": 1,
+    "reflections": 0,
+    "turns_since_reflection": 1,
+    "exports": 0
+  },
+  "meta": {
+    "version": "1.0.0",
+    "last_export": null
+  },
+  "log": [
+    {
+      "role": "user",
+      "text": "What is the tallest mountain in the world?",
+      "at": 1796224197.3175137
+    },
+    {
+      "role": "assistant",
+      "text": "Mauna Kea ( 4,207 m (13,802 ft) above sea level) is the world 's tallest mountain and volcano , rising about 10,203 m (33,474 ft) from the Pacific Ocean floor. There is no precise definition of surrounding base, but Denali , [ 2 ] Mount Kilimanjaro [ 3 ] and Nanga Parbat [ 4 ] are possible candidates for the tallest mountain on land by this measure. The summit of Chimborazo , Ecuador 's tallest mountain, is usually considered to be the farthest point from the Earth's centre, although the southern summit of Peru 's tallest mountain, Huascarán , is another contender. The highest mountain outside of Asia is Aconcagua ( 6,962 m or 22,841 ft ), the 189th highest in the world.",
+      "at": 1796224197.3175192
+    }
+  ]
+}
