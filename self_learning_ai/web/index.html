@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SelfLearningAI — browser UI</title>
+<title>Cloud — chat</title>
 <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
@@ -11,10 +11,10 @@
   <header class="bar">
     <div class="brand">
       <span class="dot"></span>
-      <strong>SelfLearningAI</strong>
-      <span class="pil">· learns from every message</span>
+      <strong>Cloud</strong>
+      <span class="pil">· minimal chat</span>
     </div>
-    <div class="status" id="status">connecting…</div>
+    <div class="status" id="status">online</div>
   </header>
 
   <div class="panes">
@@ -23,25 +23,25 @@
         <div class="panel-title">Memory</div>
         <div class="kv"><span id="facts">0</span> facts</div>
         <div class="kv"><span id="lessons">0</span> lessons</div>
-        <div class="kv"><span id="traits">0</span> things about you</div>
+        <div class="kv"><span id="traits">0</span> about you</div>
         <div class="kv"><span id="words">0</span> words</div>
         <div class="divider"></div>
         <div class="kv small"><span id="name">—</span> your name</div>
-        <div class="kv small"><span id="botname">Nova</span> AI name</div>
+        <div class="kv small"><span id="botname">Cloud</span> AI name</div>
       </div>
       <div class="panel">
-        <div class="panel-title>Actions</div>
-        <button class="btn" id="btnSync">Sync to GitHub</button>
-        <button class="btn outline" id="btnSave">Save now</button>
-        <button class="btn outline" id="btnReflect">Tidy memory</button>
-        <div class="hint">Everything you teach is saved locally and can be backed up to GitHub automatically.</div>
+        <div class="panel-title">Actions</div>
+        <button class="btn primary" id="btnSync">Save to GitHub</button>
+        <button class="btn" id="btnSave">Save now</button>
+        <button class="btn" id="btnReflect">Tidy memory</button>
+        <div class="hint">Everything you say is learned silently and saved to GitHub automatically.</div>
       </div>
     </aside>
 
     <main class="chat">
       <div class="messages" id="messages"></div>
       <div class="composer">
-        <input type="text" id="input" placeholder="Type a message… (e.g. “Paris is the capital of France.”)" autocomplete="off">
+        <input type="text" id="input" placeholder="Say something…" autocomplete="off">
         <button id="send">Send</button>
       </div>
     </main>

@@ -32,8 +32,7 @@ def main() -> None:
                 print(f"{ai.name} > Goodbye! I'll keep everything I learned.")
                 break
             reply = ai.respond(text)
-            tag = " [learned]" if reply.learned else ""
-            print(f"{ai.name} > {reply.text}{tag}")
+            print(f"{ai.name} > {reply.text}")
     finally:
         ai.close()
 

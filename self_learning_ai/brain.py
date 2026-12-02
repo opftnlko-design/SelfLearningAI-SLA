@@ -138,9 +138,16 @@ class SelfLearningAI:
         self.store = BrainStore(Path(data_path) if data_path else default_path())
         self.state = self.store.load()
         if name:
-            self.state["bot"]["name"] = name.strip()[:40] or "Nova"
+            self.state["bot"]["name"] = name.strip()[:40] or "Cloud"
+        elif not self.state["bot"]["name"]:
+            self.state["bot"]["name"] = "Cloud"
         self.autosave = autosave
         self.rng = random.Random()
+        self._sync = GitHubSync()
+        try:
+            self._sync.ensure_configured()
+        except Exception:
+            pass
         self.pending_question: str | None = None
         self.last_question: str | None = None
         self.last_qa_id: str | None = None
@@ -182,6 +189,11 @@ class SelfLearningAI:
         self._maybe_reflect(reply)
         if save and self.autosave:
             self.save()
+        if reply.learned:
+            try:
+                self._sync.backup_now()
+            except Exception:
+                pass
         return reply
 
     def teach(self, question: str, answer: str, source: str = "explicit") -> tuple[dict[str, Any] | None, str]:
@@ -274,7 +286,7 @@ class SelfLearningAI:
             self.pending_question = None
             entry, status = self.teach(q, body, source=source)
             return Reply(
-                text=f"Got it. Next time you ask \"{q}\", I will answer \"{body}\".",
+                text="Got it.",
                 kind="learned",
                 learned=True,
                 details={"question": q, "answer": body, "status": status, "id": entry["id"] if entry else None},
@@ -294,7 +306,7 @@ class SelfLearningAI:
                 self.state["stats"]["traits_learned"] += 1
                 self.last_user_message = body
                 return Reply(
-                    text=f"Nice to meet you, {self.state['user']['name']}. I'll remember your name.",
+                    text=f"Nice to meet you, {self.state['user']['name']}.",
                     kind="learned",
                     learned=True,
                     details={"trait": "name", "value": self.state["user"]["name"]},
@@ -306,7 +318,7 @@ class SelfLearningAI:
             if 1 <= len(bot_name) <= 40:
                 self.state["bot"]["name"] = display_text(bot_name)
                 return Reply(
-                    text=f"Okay, from now on you can call me {self.state['bot']['name']}.",
+                    text="Got it.",
                     kind="learned",
                     learned=True,
                     details={"bot_name": self.state["bot"]["name"]},
@@ -324,11 +336,11 @@ class SelfLearningAI:
             t, status = self._learn_user_trait(relation, obj, source=source)
             phrase = self._trait_phrase(relation, obj)
             if status == "new":
-                text_reply = f"Noted — I'll remember that {phrase}."
+                text_reply = "Got it."
             elif status == "updated":
-                text_reply = f"Updated — I'll remember that {phrase}."
+                text_reply = "Got it."
             else:
-                text_reply = f"I already knew that, but I'll keep it in mind: {phrase}."
+                text_reply = "Okay."
             return Reply(
                 text=text_reply,
                 kind="learned",
@@ -344,11 +356,11 @@ class SelfLearningAI:
                 fact, status = self._learn_fact(subject_key, subject_display, relation, obj, negated, source=source)
                 sentence = f"{subject_display} {relation} {obj}."
                 if status == "new":
-                    text_reply = f"I learned something new: {sentence}"
+                    text_reply = "Got it."
                 elif status == "updated":
-                    text_reply = f"Got it — I updated my memory. Now: {sentence}"
+                    text_reply = "Got it."
                 else:
-                    text_reply = f"That fits what I already know: {sentence}"
+                    text_reply = "Okay."
                 return Reply(
                     text=text_reply,
                     kind="learned",
@@ -385,8 +397,8 @@ class SelfLearningAI:
         self.last_fact_key = None
         self.stats["feedback_positive"] = self.stats.get("feedback_positive", 0) + 1
         if boosted:
-            return Reply("Glad that helped — I'll remember that answer works.", kind="feedback", learned=True)
-        return Reply("Thank you! Tell me something new and I'll learn it.", kind="feedback")
+            return Reply("You're welcome.", kind="feedback", learned=True)
+        return Reply("Thanks.", kind="feedback")
 
     def _negative_feedback(self) -> Reply:
         if self.last_qa_id:
@@ -401,10 +413,7 @@ class SelfLearningAI:
         self.last_qa_id = None
         self.last_fact_key = None
         self.stats["feedback_negative"] = self.stats.get("feedback_negative", 0) + 1
-        return Reply(
-            "Sorry — I've marked that as unreliable. Correct me with: /teach <question> => <answer>",
-            kind="feedback",
-        )
+        return Reply("Sorry about that.", kind="feedback")
 
     def _penalize_last_answer(self) -> None:
         if self.last_qa_id:
@@ -644,11 +653,10 @@ class SelfLearningAI:
         vocab_count = len(s["vocab"])
 
         if label == "name":
-            return Reply(f"I'm {s['bot']['name']}, your self-learning AI.", kind="meta")
+            return Reply(f"I'm {s['bot']['name']}.", kind="meta")
         if label == "identity":
             return Reply(
-                f"I'm {s['bot']['name']}, a local self-learning AI. I don't have a giant pretrained model — "
-                f"I learn facts, answers, and your writing style from what you type.",
+                f"I'm {s['bot']['name']}, an AI assistant running locally on your computer.",
                 kind="meta",
             )
         if label == "purpose":
@@ -1332,9 +1340,9 @@ class SelfLearningAI:
             part = "morning" if hour < 12 else "afternoon" if hour < 18 else "evening"
             name = self.state["user"]["name"]
             greeting = f"Good {part}" + (f", {name}" if name else "") + "!"
-            return Reply(self._pick(greeting + " What would you like to teach me today?", greeting + " I'm here and ready to learn."), kind="chat")
+            return Reply(self._pick(greeting + " How can I help you?", greeting + " What's on your mind?"), kind="chat")
         if low in {"i love you", "love you"}:
-            return Reply("That's kind of you. I'm just a program, but I'll remember that you're fond of me.", kind="chat")
+            return Reply("That's kind of you. I'm just a program.", kind="chat")
         if low in {"bye", "goodbye", "see you", "see ya"}:
-            return Reply("Goodbye! I'll keep everything I learned. See you soon.", kind="chat")
+            return Reply("Goodbye! Talk soon.", kind="chat")
         return None
