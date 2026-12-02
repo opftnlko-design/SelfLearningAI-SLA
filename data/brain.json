@@ -1,0 +1,90 @@
+{
+  "bot": {
+    "name": "Nova",
+    "personality": "curious"
+  },
+  "created": 1796224948.004632,
+  "updated": 1796224966.1010022,
+  "vocab": {
+    "hi": 1,
+    "who": 2,
+    "are": 2,
+    "u": 2
+  },
+  "bigrams": {
+    "who": {
+      "are": 2
+    },
+    "are": {
+      "u": 2
+    }
+  },
+  "trigrams": {
+    "who are": {
+      "u": 2
+    }
+  },
+  "associations": {
+    "hi": {},
+    "u": {}
+  },
+  "facts": {},
+  "qa": [
+    {
+      "id": "qa_1796224966100_0",
+      "question": "who are u",
+      "answer": "3 Ways to Answer the Question “Who Are You” - wikiHow Skip to Content Quizzes Search PRO Courses Hot Guides Tech Help Pro Expert Videos About wikiHow Pro Upgrade QUIZZES All Quizzes Hot Community Quizzes Love Quizzes Personality Quizzes Trivia Quizzes Taylor Swift Quizzes EXPLORE Tech Help Pro About Us Random Article Quizzes Request a New Article Community Dashboard Forums Community Quizzes Arts and Entertainment Artwork Books Movies Computers and Electronics Computers Phone Skills Technology Hacks Health Men's Health Mental Health Women's Health Relationships Dating Love Relationship Issues Hobbies and Crafts Crafts Drawing Games Education & Communication Communication Skills Personal Development Studying Personal Care and Style Fashion Hair Care Personal Hygiene Quizzes Community Quizzes Personality Quizzes Fun Games Arts and Entertainment Finance and Business Home and Garden Relationship Quizzes Cars & Other Vehicles Food and Entertaining Personal Care and Style Sports and Fitness Computers and Electronics Health Pets and Animals Travel Education & Communication Hobbies and Crafts Philosophy and Religion Work World Family Life Holidays and Traditions Relationships Youth LOG IN Log in Social login does not work in incognito and private browsers. Please log in with your username or email to continue. Facebook Google wikiHow Account No account yet? Create an account RANDOM Home Random Browse Articles Quizzes & Games All Quizzes Community Quizzes Hot Love Quizzes Personality Quizzes Fun Games Dating Simulator Quizzes Learn Something New Forums Courses Happiness Hub Explore More Support wikiHow About wikiHow Log in / Sign up Terms of Use wikiHow is where trusted research and expert knowledge come together.",
+      "weight": 1.0,
+      "hits": 0,
+      "wins": 0,
+      "losses": 0,
+      "mentions": 1,
+      "created": 1796224966.100938,
+      "updated": 1796224966.100938,
+      "last_used": null,
+      "source": "web"
+    }
+  ],
+  "user": {
+    "name": null,
+    "traits": []
+  },
+  "stats": {
+    "user_messages": 2,
+    "replies": 2,
+    "qa_learned": 1,
+    "facts_learned": 0,
+    "traits_learned": 0,
+    "web_searches": 1,
+    "parameters": 1,
+    "reflections": 0,
+    "turns_since_reflection": 2,
+    "exports": 0
+  },
+  "meta": {
+    "version": "1.0.0",
+    "last_export": null
+  },
+  "log": [
+    {
+      "role": "user",
+      "text": "hi",
+      "at": 1796224956.4267457
+    },
+    {
+      "role": "assistant",
+      "text": "Good evening! How can I help you?",
+      "at": 1796224956.426752
+    },
+    {
+      "role": "user",
+      "text": "who are u",
+      "at": 1796224966.100991
+    },
+    {
+      "role": "assistant",
+      "text": "3 Ways to Answer the Question “Who Are You” - wikiHow Skip to Content Quizzes Search PRO Courses Hot Guides Tech Help Pro Expert Videos About wikiHow Pro Upgrade QUIZZES All Quizzes Hot Community Quizzes Love Quizzes Personality Quizzes Trivia Quizzes Taylor Swift Quizzes EXPLORE Tech Help Pro About Us Random Article Quizzes Request a New Article Community Dashboard Forums Community Quizzes Arts and Entertainment Artwork Books Movies Computers and Electronics Computers Phone Skills Technology Hacks Health Men's Health Mental Health Women's Health Relationships Dating Love Relationship Issues Hobbies and Crafts Crafts Drawing Games Education & Communication Communication Skills Personal Development Studying Personal Care and Style Fashion Hair Care Personal Hygiene Quizzes Community Quizzes Personality Quizzes Fun Games Arts and Entertainment Finance and Business Home and Garden Relationship Quizzes Cars & Other Vehicles Food and Entertaining Personal Care and Style Sports and Fitness Computers and Electronics Health Pets and Animals Travel Education & Communication Hobbies and Crafts Philosophy and Religion Work World Family Life Holidays and Traditions Relationships Youth LOG IN Log in Social login does not work in incognito and private browsers. Please log in with your username or email to continue. Facebook Google wikiHow Account No account yet? Create an account RANDOM Home Random Browse Articles Quizzes & Games All Quizzes Community Quizzes Hot Love Quizzes Personality Quizzes Fun Games Dating Simulator Quizzes Learn Something New Forums Courses Happiness Hub Explore More Support wikiHow About wikiHow Log in / Sign up Terms of Use wikiHow is where trusted research and expert knowledge come together.",
+      "at": 1796224966.1009943
+    }
+  ]
+}

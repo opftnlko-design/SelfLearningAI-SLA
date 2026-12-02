@@ -1,0 +1,50 @@
+{
+  "bot": {
+    "name": "Nova",
+    "personality": "curious"
+  },
+  "created": 1796224948.004632,
+  "updated": 1796224956.4337409,
+  "vocab": {
+    "hi": 1
+  },
+  "bigrams": {},
+  "trigrams": {},
+  "associations": {
+    "hi": {}
+  },
+  "facts": {},
+  "qa": [],
+  "user": {
+    "name": null,
+    "traits": []
+  },
+  "stats": {
+    "user_messages": 1,
+    "replies": 1,
+    "qa_learned": 0,
+    "facts_learned": 0,
+    "traits_learned": 0,
+    "web_searches": 0,
+    "parameters": 0,
+    "reflections": 0,
+    "turns_since_reflection": 1,
+    "exports": 0
+  },
+  "meta": {
+    "version": "1.0.0",
+    "last_export": null
+  },
+  "log": [
+    {
+      "role": "user",
+      "text": "hi",
+      "at": 1796224956.4267457
+    },
+    {
+      "role": "assistant",
+      "text": "Good evening! How can I help you?",
+      "at": 1796224956.426752
+    }
+  ]
+}
