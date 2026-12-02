@@ -4,11 +4,11 @@
     "personality": "curious"
   },
   "created": 1796223123.2552164,
-  "updated": 1796223920.1056318,
+  "updated": 1796223984.1650596,
   "vocab": {
     "hi": 1,
-    "who": 12,
-    "is": 12,
+    "who": 16,
+    "is": 14,
     "ironman": 4,
     "a": 1,
     "superhero": 1,
@@ -19,27 +19,27 @@
     "porn": 2,
     "star": 2,
     "famouse": 1,
-    "the": 5,
-    "capital": 2,
-    "of": 2,
-    "france": 2,
-    "paris": 2,
-    "won": 3,
-    "2024": 3,
-    "super": 3,
-    "bowl": 3
+    "the": 11,
+    "capital": 4,
+    "of": 4,
+    "france": 4,
+    "paris": 4,
+    "won": 7,
+    "2024": 7,
+    "super": 7,
+    "bowl": 7
   },
   "bigrams": {
     "who": {
       "is": 9,
-      "won": 3
+      "won": 7
     },
     "is": {
       "ironman": 3,
       "a": 1,
       "miakhalifa": 3,
       "mia": 3,
-      "paris": 2
+      "paris": 4
     },
     "ironman": {
       "is": 1
@@ -66,26 +66,26 @@
       "porn": 1
     },
     "the": {
-      "capital": 2,
-      "2024": 3
+      "capital": 4,
+      "2024": 7
     },
     "capital": {
-      "of": 2
+      "of": 4
     },
     "of": {
-      "france": 2
+      "france": 4
     },
     "france": {
-      "is": 2
+      "is": 4
     },
     "won": {
-      "the": 3
+      "the": 7
     },
     "2024": {
-      "super": 3
+      "super": 7
     },
     "super": {
-      "bowl": 3
+      "bowl": 7
     }
   },
   "trigrams": {
@@ -122,28 +122,28 @@
       "khalifa": 3
     },
     "the capital": {
-      "of": 2
+      "of": 4
     },
     "capital of": {
-      "france": 2
+      "france": 4
     },
     "of france": {
-      "is": 2
+      "is": 4
     },
     "france is": {
-      "paris": 2
+      "paris": 4
     },
     "who won": {
-      "the": 3
+      "the": 7
     },
     "won the": {
-      "2024": 3
+      "2024": 7
     },
     "the 2024": {
-      "super": 3
+      "super": 7
     },
     "2024 super": {
-      "bowl": 3
+      "bowl": 7
     }
   },
   "associations": {
@@ -200,36 +200,36 @@
       "star": 2
     },
     "capital": {
-      "france": 2,
-      "paris": 2
+      "france": 4,
+      "paris": 4
     },
     "france": {
-      "capital": 2,
-      "paris": 2
+      "capital": 4,
+      "paris": 4
     },
     "paris": {
-      "capital": 2,
-      "france": 2
+      "capital": 4,
+      "france": 4
     },
     "won": {
-      "2024": 3,
-      "super": 3,
-      "bowl": 3
+      "2024": 7,
+      "super": 7,
+      "bowl": 7
     },
     "2024": {
-      "won": 3,
-      "super": 3,
-      "bowl": 3
+      "won": 7,
+      "super": 7,
+      "bowl": 7
     },
     "super": {
-      "won": 3,
-      "2024": 3,
-      "bowl": 3
+      "won": 7,
+      "2024": 7,
+      "bowl": 7
     },
     "bowl": {
-      "won": 3,
-      "2024": 3,
-      "super": 3
+      "won": 7,
+      "2024": 7,
+      "super": 7
     }
   },
   "facts": {
@@ -239,11 +239,11 @@
       "relation": "is",
       "object": "paris",
       "negated": false,
-      "confidence": 0.62,
-      "mentions": 1,
+      "confidence": 0.7200000000000001,
+      "mentions": 3,
       "source": "chat",
       "created": 1796223804.1830602,
-      "updated": 1796223804.1830602,
+      "updated": 1796223984.1649024,
       "history": []
     }
   },
@@ -281,13 +281,13 @@
       "question": "Who won the 2024 Super Bowl?",
       "answer": "The capital of France is Paris.",
       "weight": 1.0,
-      "hits": 0,
+      "hits": 4,
       "wins": 0,
       "losses": 0,
       "mentions": 1,
       "created": 1796223920.105425,
       "updated": 1796223920.105425,
-      "last_used": null,
+      "last_used": 1796223966.9799018,
       "source": "chat"
     }
   ],
@@ -296,13 +296,13 @@
     "traits": []
   },
   "stats": {
-    "user_messages": 14,
-    "replies": 14,
+    "user_messages": 20,
+    "replies": 20,
     "qa_learned": 3,
     "facts_learned": 1,
     "traits_learned": 0,
     "reflections": 1,
-    "turns_since_reflection": 4,
+    "turns_since_reflection": 10,
     "exports": 0
   },
   "meta": {
@@ -454,6 +454,66 @@
       "role": "assistant",
       "text": "Got it.",
       "at": 1796223920.1056254
+    },
+    {
+      "role": "user",
+      "text": "Who won the 2024 Super Bowl?",
+      "at": 1796223927.6233318
+    },
+    {
+      "role": "assistant",
+      "text": "The capital of France is Paris.",
+      "at": 1796223927.623336
+    },
+    {
+      "role": "user",
+      "text": "Who won the 2024 Super Bowl?",
+      "at": 1796223927.6521716
+    },
+    {
+      "role": "assistant",
+      "text": "The capital of France is Paris.",
+      "at": 1796223927.652174
+    },
+    {
+      "role": "user",
+      "text": "The capital of France is Paris.",
+      "at": 1796223966.8963761
+    },
+    {
+      "role": "assistant",
+      "text": "Okay.",
+      "at": 1796223966.8963795
+    },
+    {
+      "role": "user",
+      "text": "Who won the 2024 Super Bowl?",
+      "at": 1796223966.9495595
+    },
+    {
+      "role": "assistant",
+      "text": "The capital of France is Paris.",
+      "at": 1796223966.9495623
+    },
+    {
+      "role": "user",
+      "text": "Who won the 2024 Super Bowl?",
+      "at": 1796223966.9799223
+    },
+    {
+      "role": "assistant",
+      "text": "The capital of France is Paris.",
+      "at": 1796223966.979925
+    },
+    {
+      "role": "user",
+      "text": "The capital of France is Paris.",
+      "at": 1796223984.165051
+    },
+    {
+      "role": "assistant",
+      "text": "Okay.",
+      "at": 1796223984.1650536
     }
   ]
 }
